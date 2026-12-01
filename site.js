@@ -48,3 +48,10 @@ wa.querySelector('form').onsubmit=e=>{e.preventDefault();window.open('https://wa
 // ponytail: open the procedure named in the URL hash (nav, chips and home tiles link to #slug)
 const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName=='DETAILS'){d.open=true;d.scrollIntoView({behavior:'instant'})}};
 addEventListener('hashchange',openHash);addEventListener('load',openHash);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;io.unobserve(t);t.classList.add('in');setTimeout(()=>{t.classList.remove('rv','in');t.style.removeProperty('--d')},1200)}),{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('section.s > * > *').forEach(el=>{
+    const d=getComputedStyle(el).display,list=(/grid|flex/.test(d)||el.matches('ul,ol'))&&el.children.length>2;
+    (list?[...el.children]:[el]).forEach((k,i)=>{k.classList.add('rv');k.style.setProperty('--d',(i%4)*90+'ms');io.observe(k)});
+  });
+}
