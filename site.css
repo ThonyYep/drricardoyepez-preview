@@ -330,7 +330,7 @@ nav.top{z-index:5;background:rgba(6,30,46,.45);border-color:rgba(255,255,255,.16
 
 
 /* Small phones: let the brand name wrap so the nav button fits */
-@media (max-width:380px){.brand{flex-shrink:1;min-width:0}.brand img{flex:none}.brand b{font-size:12.5px;line-height:1.2;max-width:7.5em}nav.top .btn-sm{padding:9px 11px;font-size:13px}}
+@media (max-width:430px){.brand{flex-shrink:1;min-width:0}.brand img{flex:none}.brand b{font-size:12.5px;line-height:1.2;max-width:7.5em}nav.top .btn-sm{padding:9px 11px;font-size:13px}}
 
 /* Mobile menu: under 1001px the links open as a panel below the nav (top-level links only) */
 .menu-btn{display:none}
@@ -342,7 +342,7 @@ nav.top{z-index:5;background:rgba(6,30,46,.45);border-color:rgba(255,255,255,.16
   nav.top.open .links>a:last-child{border-bottom:0}
   .links .mega,.links .mm>a svg{display:none}
 }
-@media (max-width:380px){nav.top,.nav-cta,.brand{gap:6px}.menu-btn{width:36px;height:36px}nav.top .btn-sm{padding:9px 9px}}
+@media (max-width:430px){nav.top,.nav-cta,.brand{gap:6px}.menu-btn{width:36px;height:36px}nav.top .btn-sm{padding:9px 9px}}
 
 /* Wrapped insurer rows center with equal gaps (tablet) */
 @media (min-width:641px) and (max-width:1000px){.insurers ul{justify-content:center;gap:14px 28px}}
