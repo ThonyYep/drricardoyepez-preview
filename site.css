@@ -419,3 +419,14 @@ nav.top.stuck{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:v
   .svc .in{padding:12px 14px;gap:4px}
   .svc .in h3{font-size:16px}.svc .in p{font-size:14px}
 }
+/* Doctor page on phones: 2x2 values, tighter timeline, no Misión/Visión (it repeats the values) */
+@media (max-width:640px){
+  .values{grid-template-columns:1fr 1fr;gap:10px}
+  .values .card{padding:14px;gap:6px}
+  .values h3{font-size:15px}.values p{font-size:13.5px;line-height:1.45}
+  .mv{display:none}
+  .timeline li{padding-bottom:20px;padding-left:26px}
+  .timeline h3{font-size:17px;margin:2px 0 4px}
+  .timeline p{font-size:14.5px}
+  .chips li{font-size:13px}
+}
