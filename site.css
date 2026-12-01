@@ -227,8 +227,10 @@ footer .brand b{color:#fff}
   .insurers{margin:0 8px 8px;padding:18px 16px;gap:16px;justify-content:center}
   .insurers span.l{flex-basis:100%;text-align:center;margin:0}
   /* 5 logos: 2-2-1, last one centered */
-  .insurers ul,.f-ins ul{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;justify-items:center;align-items:center;flex-basis:100%}
-  .insurers li:last-child:nth-child(odd),.f-ins li:last-child:nth-child(odd){grid-column:1/-1}
+  /* 5 logos: 2 on top, 3 below, centered, same gap everywhere */
+  .insurers ul,.f-ins ul{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 20px;flex-basis:100%}
+  .insurers ul::after,.f-ins ul::after{content:"";flex-basis:100%;order:1}
+  .insurers li:nth-child(n+3),.f-ins li:nth-child(n+3){order:2}
   .f-ins{justify-content:center}.f-ins span{flex-basis:100%;text-align:center}
   footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
   .insurers img{height:22px}
@@ -336,3 +338,21 @@ nav.top{z-index:5;background:rgba(6,30,46,.45);border-color:rgba(255,255,255,.16
   .links .mega,.links .mm>a svg{display:none}
 }
 @media (max-width:380px){nav.top,.nav-cta,.brand{gap:6px}.menu-btn{width:36px;height:36px}nav.top .btn-sm{padding:9px 9px}}
+
+/* Wrapped insurer rows center with equal gaps (tablet) */
+@media (min-width:641px) and (max-width:1000px){.insurers ul{justify-content:center;gap:14px 28px}}
+/* Mobile menu sub-lists: the chevron button opens each group in place */
+.sub-btn{display:none}
+@media (max-width:1000px){
+  nav.top.open .links{max-height:calc(100dvh - 110px);overflow-y:auto;overscroll-behavior:contain}
+  nav.top.open .mm{display:grid;grid-template-columns:1fr 48px;border-bottom:1px solid rgba(255,255,255,.08)}
+  nav.top.open .mm>a{border-bottom:0}
+  .sub-btn{display:grid;place-items:center;padding:0;background:none;border:0;color:#fff;cursor:pointer}
+  .sub-btn svg{width:18px;height:18px;transition:rotate .2s}
+  .mm.open .sub-btn svg{rotate:180deg}
+  .mm.open .mega{display:block;grid-column:1/-1;position:static;opacity:1;visibility:visible;translate:none;transition:none;padding:0 10px 12px;background:none;border:0;box-shadow:none;border-radius:0}
+  .mm.open .mega::before,.mm.open .mega-pv{display:none}
+  .mm.open .mega-cols{grid-template-columns:1fr;gap:12px}
+  .mm.open .mega ul a{margin-left:0;padding:10px;font-size:15px}
+}
+@media (max-width:360px){.insurers ul,.f-ins ul{column-gap:14px}.insurers img,.f-ins img{height:18px}}

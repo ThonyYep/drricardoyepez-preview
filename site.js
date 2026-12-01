@@ -15,3 +15,5 @@ document.querySelectorAll('.menu-btn').forEach(b=>{
   n.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>set(false)));
   document.addEventListener('keydown',e=>{if(e.key=='Escape')set(false)});
 });
+// Mobile menu sub-lists
+document.querySelectorAll('.sub-btn').forEach(b=>b.onclick=()=>b.setAttribute('aria-expanded',b.parentNode.classList.toggle('open')));
