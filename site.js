@@ -29,3 +29,22 @@ document.querySelectorAll('nav.top').forEach(n=>{
   };
   addEventListener('scroll',on,{passive:true});addEventListener('resize',on);on();
 });
+
+// WhatsApp widget (all pages)
+{
+const wa=document.getElementById('wa');
+if(wa){
+const fab=wa.querySelector('.wa-fab'),msg=document.getElementById('wa-msg');
+const setOpen=o=>{wa.classList.toggle('open',o);fab.setAttribute('aria-expanded',o);o?setTimeout(()=>msg.focus(),300):fab.focus()};
+fab.onclick=()=>setOpen(true);
+wa.querySelector('.wa-x').onclick=()=>setOpen(false);
+document.addEventListener('keydown',e=>e.key==='Escape'&&wa.classList.contains('open')&&setOpen(false));
+document.addEventListener('click',e=>wa.classList.contains('open')&&!wa.contains(e.target)&&setOpen(false));
+// WhatsApp never lets a site send for the user: this opens the chat with the message filled in, one tap to send.
+wa.querySelectorAll('.wa-chips button').forEach(b=>b.onclick=()=>{msg.value=b.dataset.msg;msg.focus()});
+wa.querySelector('form').onsubmit=e=>{e.preventDefault();window.open('https://wa.me/593958626637?text='+encodeURIComponent(msg.value.trim()),'_blank','noopener');msg.value='';setOpen(false)};
+}
+}
+// ponytail: open the procedure named in the URL hash (nav, chips and home tiles link to #slug)
+const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName=='DETAILS'){d.open=true;d.scrollIntoView({behavior:'instant'})}};
+addEventListener('hashchange',openHash);addEventListener('load',openHash);
