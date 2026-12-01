@@ -1,5 +1,6 @@
 <!doctype html><html lang="es">
-<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dr. Ricardo Yépez Mora</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -94,6 +95,7 @@
         </article>
       </div>
     </div>
+    <p class="more"><a class="btn btn-ghost-dark" href="servicios.html#robotica">Ver cirugía robótica y láser</a></p>
   </div>
 </section>
 
@@ -133,6 +135,7 @@
         <div class="gal-rail"></div>
       </div>
     </div>
+    <p class="more"><a class="btn btn-ghost-dark" href="servicios.html#especialidades">Ver todas las especialidades</a></p>
   </div>
 </section>
 
@@ -232,8 +235,6 @@ document.addEventListener('click',e=>wa.classList.contains('open')&&!wa.contains
 // WhatsApp never lets a site send for the user: this opens the chat with the message filled in, one tap to send.
 wa.querySelectorAll('.wa-chips button').forEach(b=>b.onclick=()=>{msg.value=b.dataset.msg;msg.focus()});
 wa.querySelector('form').onsubmit=e=>{e.preventDefault();window.open('https://wa.me/593958626637?text='+encodeURIComponent(msg.value.trim()),'_blank','noopener');msg.value='';setOpen(false)};
-// Hide the button while the insurer strip is on screen, so it never covers the logos.
-new IntersectionObserver(([e])=>wa.classList.toggle('off',e.isIntersecting)).observe(document.querySelector('.insurers'));
 </script>
 <script src="site.js"></script>
 <script>

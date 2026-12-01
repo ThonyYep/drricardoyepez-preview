@@ -356,3 +356,19 @@ nav.top{z-index:5;background:rgba(6,30,46,.45);border-color:rgba(255,255,255,.16
   .mm.open .mega ul a{margin-left:0;padding:10px;font-size:15px}
 }
 @media (max-width:360px){.insurers ul,.f-ins ul{column-gap:14px}.insurers img,.f-ins img{height:18px}}
+/* Sticky nav: site.js pins it (class stuck) once it scrolls past the top; a spacer keeps the page from jumping. */
+nav.top.stuck{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:var(--nl);right:var(--nr);margin:0;z-index:30;background:rgba(7,33,50,.94);box-shadow:0 12px 32px rgba(0,0,0,.28);animation:nav-in .3s ease-out}
+@keyframes nav-in{from{transform:translateY(-30px);opacity:0}}
+.more{margin:28px 0 0;text-align:center}
+@media (max-width:1000px){
+  .hero-actions{justify-content:center}
+  .about .btn{justify-self:center}
+}
+/* Short mobile home: details live on servicios.html and doctor.html */
+@media (max-width:640px){
+  #tecnologia .chips,#tecnologia .laser p,.about img,.about-copy p+p{display:none}
+  #tecnologia .laser{grid-template-columns:1fr 1fr;gap:12px}#tecnologia .laser .card{padding:18px}#tecnologia .laser h3{font-size:16px}
+  .quotes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}
+  .quotes>*{flex:0 0 85%;scroll-snap-align:center}
+  .f-grid>div:not(.f-about){display:none}
+}

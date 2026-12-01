@@ -17,3 +17,15 @@ document.querySelectorAll('.menu-btn').forEach(b=>{
 });
 // Mobile menu sub-lists
 document.querySelectorAll('.sub-btn').forEach(b=>b.onclick=()=>b.setAttribute('aria-expanded',b.parentNode.classList.toggle('open')));
+// Sticky nav
+document.querySelectorAll('nav.top').forEach(n=>{
+  const ph=document.createElement('div');n.before(ph);
+  const on=()=>{
+    const s=n.classList.contains('stuck'),r=(s?ph:n).getBoundingClientRect(),want=r.top<8;
+    if(want&&!s){ph.style.margin=getComputedStyle(n).margin;ph.style.height=n.offsetHeight+'px'}
+    if(want){n.style.setProperty('--nl',r.left+'px');n.style.setProperty('--nr',document.documentElement.clientWidth-r.right+'px')}
+    else ph.style.cssText='';
+    n.classList.toggle('stuck',want);
+  };
+  addEventListener('scroll',on,{passive:true});addEventListener('resize',on);on();
+});
