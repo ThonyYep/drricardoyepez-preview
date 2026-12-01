@@ -213,7 +213,7 @@ footer .brand b{color:#fff}
   .gal-tabs{grid-auto-flow:column;grid-auto-columns:1fr}
 }
 @media (max-width:640px){
-  .hero-shell{padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
+  .hero-shell{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
   nav.top{margin:6px;gap:8px;padding:8px 8px 8px 12px}
   .brand small,.tel{display:none}
   .brand{gap:8px}.brand img{width:28px;height:28px}.brand b{font-size:13px}
@@ -224,14 +224,18 @@ footer .brand b{color:#fff}
   .float .v{font-size:26px}
   .f1{width:150px;top:auto;bottom:16px}.f2{width:170px;bottom:16px}
   .f1 .bars{height:30px}
-  .insurers{margin:0 10px 10px;padding:16px 18px;gap:14px}
-  .insurers ul{gap:10px 24px;justify-content:flex-start;flex-basis:100%}
+  .insurers{margin:0 8px 8px;padding:18px 16px;gap:16px;justify-content:center}
+  .insurers span.l{flex-basis:100%;text-align:center;margin:0}
+  /* 5 logos: 2-2-1, last one centered */
+  .insurers ul,.f-ins ul{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;justify-items:center;align-items:center;flex-basis:100%}
+  .insurers li:last-child:nth-child(odd),.f-ins li:last-child:nth-child(odd){grid-column:1/-1}
+  .f-ins{justify-content:center}.f-ins span{flex-basis:100%;text-align:center}
   footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
   .insurers img{height:22px}
   section.s{padding-block:64px}
   .quotes{grid-template-columns:1fr}
-  .gal-tabs{gap:6px}.gal-tabs button{padding:12px 10px;text-align:center;justify-items:center}
-  .gal-tabs b{font-size:15px}.gal-tabs span{display:none}
+  .gal-tabs{gap:6px}.gal-tabs button{padding:12px 4px;text-align:center;justify-items:center}
+  .gal-tabs b{font-size:14px}.gal-tabs span{display:none}
   .gal-view{border-radius:18px}
   .gal-track img{aspect-ratio:4/3}
   .gal-track figcaption{top:16px;left:16px;max-width:calc(100% - 32px)}
@@ -317,3 +321,6 @@ nav.top{z-index:5;background:rgba(6,30,46,.45);border-color:rgba(255,255,255,.16
 #robotica .svc{scroll-margin-top:24px}
 .svc-groups .card{scroll-margin-top:24px}
 @media (max-width:1000px){.proc{grid-template-columns:1fr;gap:22px}.proc.flip>img{order:0}}
+
+/* Small phones: let the brand name wrap so the nav button fits */
+@media (max-width:380px){.brand{flex-shrink:1;min-width:0}.brand img{flex:none}.brand b{font-size:12.5px;line-height:1.2;max-width:7.5em}nav.top .btn-sm{padding:9px 11px;font-size:13px}}
