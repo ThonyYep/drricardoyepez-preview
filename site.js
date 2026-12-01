@@ -10,7 +10,8 @@ document.querySelectorAll('.mega').forEach(m=>{
 
 // Mobile menu: the button opens the nav links as a panel; a link click or Escape closes it.
 document.querySelectorAll('.menu-btn').forEach(b=>{
-  const n=b.closest('nav'),set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
+  const n=b.closest('nav'),set=o=>{if(!o&&n.classList.contains('open')){n.classList.add('closing');setTimeout(()=>n.classList.remove('closing'),350)}n.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
+  n.querySelectorAll('.links>*').forEach((k,i)=>k.style.setProperty('--i',i));
   b.onclick=()=>set(!n.classList.contains('open'));
   n.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>set(false)));
   document.addEventListener('keydown',e=>{if(e.key=='Escape')set(false)});
@@ -55,3 +56,20 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver
     (list?[...el.children]:[el]).forEach((k,i)=>{k.classList.add('rv');k.style.setProperty('--d',(i%4)*90+'ms');io.observe(k)});
   });
 }
+
+// Procedure accordions open and close with a height animation instead of a jump.
+document.querySelectorAll('details.proc').forEach(d=>{
+  const s=d.querySelector('summary');let anim;
+  s.addEventListener('click',e=>{
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches||!d.animate)return;
+    e.preventDefault();
+    const from=d.offsetHeight,closing=d.open&&!d.classList.contains('closing');
+    anim?.cancel();
+    if(!closing){d.classList.remove('closing');d.open=true}
+    const to=closing?s.offsetHeight+2:d.scrollHeight+2; // +2: details border
+    if(closing)d.classList.add('closing');
+    d.style.overflow='hidden';
+    anim=d.animate({height:[from+'px',to+'px']},{duration:closing?300:450,easing:'cubic-bezier(.32,.72,0,1)'});
+    anim.onfinish=()=>{if(closing)d.open=false;d.classList.remove('closing');d.style.overflow='';anim=null};
+  });
+});

@@ -264,9 +264,9 @@ nav.top{z-index:5;background:rgba(6,30,46,.45);border-color:rgba(255,255,255,.16
 @media(min-width:1001px){.hero{overflow:visible}}
 .mega{position:absolute;left:0;right:0;top:calc(100% + 10px);display:grid;grid-template-columns:1fr 300px;gap:24px;padding:24px;border-radius:18px;
   background:rgba(7,33,50,.97);border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 60px rgba(0,0,0,.35);
-  opacity:0;visibility:hidden;translate:0 6px;transition:opacity .18s,translate .18s,visibility 0s .18s}
+  opacity:0;visibility:hidden;translate:0 8px;scale:.98;filter:blur(4px);transform-origin:top center;transition:opacity .18s,translate .25s var(--spring),scale .25s var(--spring),filter .18s,visibility 0s .25s}
 .mega::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
-.mm:hover .mega,.mm:focus-within .mega{opacity:1;visibility:visible;translate:0 0;transition:opacity .18s,translate .18s}
+.mm:hover .mega,.mm:focus-within .mega{opacity:1;visibility:visible;translate:0 0;scale:1;filter:none;transition:opacity .22s,translate .4s var(--spring),scale .4s var(--spring),filter .22s}
 .mega-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px;align-content:start}
 .mega-h{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mint);margin:0 0 8px}
 .mega ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
@@ -440,3 +440,32 @@ nav.top.stuck{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:v
 /* ponytail: scroll reveal; JS adds .rv only when motion is allowed, removes it after the fade so hover rules keep working */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .6s ease var(--d,0s),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
 .rv.in{opacity:1;transform:none}
+
+/* Animated menus, beUI style: spring ease, panels fade and scale from the trigger, in-place groups grow in height. */
+:root{--spring:cubic-bezier(.32,.72,0,1)}
+.menu-btn path{transform-origin:12px 12px;transition:transform .4s var(--spring),opacity .2s}
+nav.open .menu-btn path:nth-child(1){transform:rotate(45deg) translateY(5px)}
+nav.open .menu-btn path:nth-child(2){opacity:0;transform:scaleX(.2)}
+nav.open .menu-btn path:nth-child(3){transform:rotate(-45deg) translateY(-5px)}
+@media (max-width:1000px){
+  .hero:has(nav.closing){overflow:visible}
+  nav.top .links{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;left:0;right:0;top:calc(100% + 8px);padding:6px 8px;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(7,33,50,.98);box-shadow:0 24px 60px rgba(0,0,0,.35);font-size:16px;max-height:calc(100dvh - 110px);overflow-y:auto;overscroll-behavior:contain;
+    transform-origin:top right;opacity:0;scale:.95;translate:0 -6px;filter:blur(6px);visibility:hidden;pointer-events:none;
+    transition:opacity .2s,scale .3s var(--spring),translate .3s var(--spring),filter .2s,visibility 0s .3s}
+  nav.top.open .links{opacity:1;scale:1;translate:none;filter:none;visibility:visible;pointer-events:auto;transition:opacity .25s,scale .5s var(--spring),translate .5s var(--spring),filter .25s}
+  nav.top .links>a,nav.top .mm>a{display:flex;padding:14px 10px;border-bottom:1px solid rgba(255,255,255,.08)}
+  nav.top .links>a:last-child,nav.top .mm>a{border-bottom:0}
+  nav.top .mm{display:grid;grid-template-columns:1fr 48px;border-bottom:1px solid rgba(255,255,255,.08)}
+  nav.top .links>*{opacity:0;translate:0 -6px;transition:opacity .15s,translate .15s}
+  nav.top.open .links>*{opacity:1;translate:none;transition:opacity .3s calc(var(--i,0)*35ms + 60ms),translate .5s var(--spring) calc(var(--i,0)*35ms + 60ms)}
+  .sub-btn svg{transition:rotate .4s var(--spring)}
+  nav.top .links .mm .mega{display:grid;grid-template-rows:0fr;grid-template-columns:1fr;grid-column:1/-1;position:static;padding:0 10px;background:none;border:0;box-shadow:none;border-radius:0;
+    opacity:0;visibility:hidden;translate:none;scale:1;filter:none;transition:grid-template-rows .35s var(--spring),padding .35s var(--spring),opacity .2s,visibility 0s .35s}
+  nav.top .links .mm.open .mega{grid-template-rows:1fr;padding-bottom:12px;opacity:1;visibility:visible;transition:grid-template-rows .45s var(--spring),padding .45s var(--spring),opacity .3s .05s}
+  nav.top .links .mega::before,nav.top .links .mega-pv{display:none}
+  nav.top .links .mega-cols{min-height:0;overflow:hidden;grid-template-columns:1fr;gap:12px}
+  nav.top .links .mega ul a{margin-left:0;padding:10px;font-size:15px}
+}
+/* Procedure accordions: site.js animates the height; the chevron follows the same spring. */
+.proc summary::after{transition:transform .4s var(--spring)}
+.proc.closing summary::after{transform:rotate(45deg)}
