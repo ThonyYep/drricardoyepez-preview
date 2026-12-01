@@ -1,0 +1,9 @@
+// Mega menus: hovering or focusing a topic swaps the preview photo and text.
+document.querySelectorAll('.mega').forEach(m=>{
+  const img=m.querySelector('.mega-pv img'),b=m.querySelector('.mega-pv b'),s=m.querySelector('.mega-pv span');
+  m.querySelectorAll('ul a').forEach(a=>{
+    a.onmouseenter=a.onfocus=()=>{m.querySelector('a.on')?.classList.remove('on');a.classList.add('on');img.src=a.dataset.img;b.textContent=a.textContent;s.textContent=a.dataset.d};
+    a.addEventListener('click',()=>a.blur());
+  });
+  [...m.querySelectorAll('ul a')].forEach(a=>{const i=new Image();i.src=a.dataset.img}); // warm the cache so swaps are instant
+});
