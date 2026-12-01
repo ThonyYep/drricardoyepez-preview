@@ -7,3 +7,11 @@ document.querySelectorAll('.mega').forEach(m=>{
   });
   [...m.querySelectorAll('ul a')].forEach(a=>{const i=new Image();i.src=a.dataset.img}); // warm the cache so swaps are instant
 });
+
+// Mobile menu: the button opens the nav links as a panel; a link click or Escape closes it.
+document.querySelectorAll('.menu-btn').forEach(b=>{
+  const n=b.closest('nav'),set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
+  b.onclick=()=>set(!n.classList.contains('open'));
+  n.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>set(false)));
+  document.addEventListener('keydown',e=>{if(e.key=='Escape')set(false)});
+});

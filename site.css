@@ -324,3 +324,15 @@ nav.top{z-index:5;background:rgba(6,30,46,.45);border-color:rgba(255,255,255,.16
 
 /* Small phones: let the brand name wrap so the nav button fits */
 @media (max-width:380px){.brand{flex-shrink:1;min-width:0}.brand img{flex:none}.brand b{font-size:12.5px;line-height:1.2;max-width:7.5em}nav.top .btn-sm{padding:9px 11px;font-size:13px}}
+
+/* Mobile menu: under 1001px the links open as a panel below the nav (top-level links only) */
+.menu-btn{display:none}
+@media (max-width:1000px){
+  .menu-btn{display:grid;place-items:center;width:40px;height:40px;flex:none;padding:0;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:transparent;color:#fff;cursor:pointer}
+  .hero:has(nav.open){overflow:visible}
+  nav.top.open .links{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;left:0;right:0;top:calc(100% + 8px);padding:6px 8px;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(7,33,50,.98);box-shadow:0 24px 60px rgba(0,0,0,.35);font-size:16px}
+  nav.top.open .links>a,nav.top.open .mm>a{display:flex;padding:14px 10px;border-bottom:1px solid rgba(255,255,255,.08)}
+  nav.top.open .links>a:last-child{border-bottom:0}
+  .links .mega,.links .mm>a svg{display:none}
+}
+@media (max-width:380px){nav.top,.nav-cta,.brand{gap:6px}.menu-btn{width:36px;height:36px}nav.top .btn-sm{padding:9px 9px}}
