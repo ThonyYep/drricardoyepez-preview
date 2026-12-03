@@ -617,5 +617,14 @@ main>section.s:first-child{background:linear-gradient(#06294a 0%,#0b4470 22%,#3f
   .topic:nth-child(even){animation-name:px-lag}
   @media (min-width:641px){.topic:nth-child(even){animation-name:none}.topic:nth-child(3n+2){animation-name:px-lag}}
 }}
-@keyframes px-head{from{translate:0 70px}to{translate:0 -70px}}
-@keyframes px-lag{from{translate:0 60px}to{translate:0 -60px}}
+@keyframes px-head{from{translate:0 0}to{translate:0 -70px}}
+@keyframes px-lag{from{translate:0 0}to{translate:0 -90px}}
+/* Parallax on doctor and servicios content: every other column rises faster than its neighbors (upward only, so gaps only grow). Single-column stacks stay still so cards never collide. */
+@media (prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){
+  .values>*,.svc-grid>*,.cta-card{animation-timing-function:linear;animation-fill-mode:both;animation-timeline:view()}
+  .values>:nth-child(even){animation-name:px-lag}
+  .cta-card{animation-name:px-head}
+  @media (min-width:641px){.svc-grid>:nth-child(even){animation-name:px-lag}}
+  @media (min-width:1001px){.svc-grid>:nth-child(even){animation-name:none}.svc-grid>:nth-child(3n+2){animation-name:px-lag}}
+}}
