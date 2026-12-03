@@ -494,3 +494,15 @@ nav.open .menu-btn path:nth-child(3){transform:rotate(-45deg) translateY(-5px)}
   .hero-copy::before{top:0;right:2%;width:24px;height:24px;background-size:100% 7px,7px 100%}
   .hero-grid::before{width:110px;height:110px;background-size:100% 30px,30px 100%;bottom:auto;top:46%}
 }
+
+/* Nav phone: Hugeicons call-02 (MIT) in a glass chip; hover fills the chip cyan and rings the icon. */
+.tel{display:inline-flex;align-items:center;gap:8px;transition:color .2s}
+.tel i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);transition:background .25s,border-color .25s,color .25s,scale .4s var(--spring)}
+.tel svg{width:16px;height:16px}
+.tel:hover,.tel:focus-visible{color:var(--mint)}
+.tel:hover i,.tel:focus-visible i{background:var(--mint);border-color:var(--mint);color:var(--mint-ink);scale:1.08}
+.tel:hover svg,.tel:focus-visible svg{animation:ring .6s ease-in-out}
+@keyframes ring{0%,100%{rotate:0deg}20%{rotate:-14deg}40%{rotate:12deg}60%{rotate:-8deg}80%{rotate:5deg}}
+.btn .wa-ico{width:18px;height:18px;flex:none;margin-left:-4px;transition:rotate .4s var(--spring)}
+.btn-sm .wa-ico{width:16px;height:16px}
+.btn:hover .wa-ico{rotate:-12deg}
