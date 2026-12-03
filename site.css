@@ -106,7 +106,7 @@ section.s{padding-block:96px}
 .gal-tabs b{font:600 20px/1.2 var(--display)}
 .gal-tabs span{font-size:14px;color:var(--muted)}
 .gal-view{position:relative;border-radius:24px;overflow:hidden;background:#f5f9fa;min-width:0}
-.gal-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;animation:galIn .45s ease}
+.gal-track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;animation:galIn .45s ease}
 .gal-track::-webkit-scrollbar,.gal-track[hidden]{display:none}
 @keyframes galIn{from{opacity:0}}
 .gal-track figure{flex:0 0 100%;margin:0;position:relative;scroll-snap-align:start;scroll-snap-stop:always}
@@ -373,7 +373,7 @@ nav.top.stuck{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:v
 @media (max-width:640px){
   #tecnologia .chips,#tecnologia .laser p,.about img,.about-copy p+p{display:none}
   #tecnologia .laser{grid-template-columns:1fr 1fr;gap:12px}#tecnologia .laser .card{padding:18px}#tecnologia .laser h3{font-size:16px}
-  .quotes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}
+  .quotes{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}
   .quotes>*{flex:0 0 85%;scroll-snap-align:center}
   .f-grid>div:not(.f-about){display:none}
 }
@@ -612,9 +612,9 @@ main>section.s:first-child{background:linear-gradient(#06294a 0%,#0b4470 22%,#3f
 /* Parallax below the hero: headings and every other card move at their own speed while they pass through the screen. */
 @media (prefers-reduced-motion:no-preference){
 @supports (animation-timeline:view()){
-  .s .head,.topic,.quote{animation-timing-function:linear;animation-fill-mode:both;animation-timeline:view()}
+  .s .head,.topic{animation-timing-function:linear;animation-fill-mode:both;animation-timeline:view()}
   .s .head{animation-name:px-head}
-  .topic:nth-child(even),.quote:nth-child(even){animation-name:px-lag}
+  .topic:nth-child(even){animation-name:px-lag}
   @media (min-width:641px){.topic:nth-child(even){animation-name:none}.topic:nth-child(3n+2){animation-name:px-lag}}
 }}
 @keyframes px-head{from{translate:0 70px}to{translate:0 -70px}}
