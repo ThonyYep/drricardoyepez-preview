@@ -73,3 +73,6 @@ document.querySelectorAll('details.proc').forEach(d=>{
     anim.onfinish=()=>{if(closing)d.open=false;d.classList.remove('closing');d.style.overflow='';anim=null};
   });
 });
+// WhatsApp button stays hidden over the hero and fades in once the hero's bottom edge rises above mid-screen.
+{const wa=document.getElementById('wa'),hs=document.querySelector('.hero-shell');
+if(wa&&hs){const t=()=>wa.classList.toggle('on',hs.getBoundingClientRect().bottom<=innerHeight/2);t();addEventListener('scroll',t,{passive:true});addEventListener('resize',t)}}
