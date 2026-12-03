@@ -638,3 +638,17 @@ main>section.s:first-child{background:linear-gradient(#06294a 0%,#0b4470 22%,#3f
 .svc{scroll-margin-top:100px}
 /* Section jump targets: keep the title below the sticky nav, even mid-rise. The first section already starts low behind the hero blend. */
 main section[id]:not(:first-child),main div[id]{scroll-margin-top:100px}
+/* Footer parallax: the footer is the page end, so layers start higher and settle into place as it scrolls in (done at the very bottom). Upper layers start higher, so gaps only grow; offsets stay inside the 44px top padding, and the footer clips as a guard. */
+@media (prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){
+  footer{overflow:clip;view-timeline:--ft}
+  .f-grid,.f-grid>*,.f-ins,.f-bot{animation:linear both;animation-timeline:--ft;animation-range:entry 0% entry 100%}
+  .f-grid{animation-name:px-ft1}
+  .f-ins{animation-name:px-ft2}
+  .f-bot{animation-name:px-ft3}
+  @media (min-width:1001px){.f-grid>:nth-child(even){animation-name:px-ftc}}
+}}
+@keyframes px-ft1{from{translate:0 -40px}to{translate:0 0}}
+@keyframes px-ft2{from{translate:0 -26px}to{translate:0 0}}
+@keyframes px-ft3{from{translate:0 -14px}to{translate:0 0}}
+@keyframes px-ftc{from{translate:0 16px}to{translate:0 0}}
