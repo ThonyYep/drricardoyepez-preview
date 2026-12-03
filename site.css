@@ -506,3 +506,7 @@ nav.open .menu-btn path:nth-child(3){transform:rotate(-45deg) translateY(-5px)}
 .btn .wa-ico{width:18px;height:18px;flex:none;margin-left:-4px;transition:rotate .4s var(--spring)}
 .btn-sm .wa-ico{width:16px;height:16px}
 .btn:hover .wa-ico{rotate:-12deg}
+/* Keep the phone link hidden where the nav has no room (the rule above would otherwise win). */
+@media (max-width:640px),(min-width:1001px) and (max-width:1240px){.tel{display:none}}
+/* WhatsApp button: white rim so it stands out on the blue hero. */
+.wa:not(.open){box-shadow:0 0 0 3px #fff,0 10px 24px rgba(0,0,0,.3)}
