@@ -625,6 +625,16 @@ main>section.s:first-child{background:linear-gradient(#06294a 0%,#0b4470 22%,#3f
   .values>*,.svc-grid>*,.cta-card{animation-timing-function:linear;animation-fill-mode:both;animation-timeline:view()}
   .values>:nth-child(even){animation-name:px-lag}
   .cta-card{animation-name:px-head}
-  @media (min-width:641px){.svc-grid>:nth-child(even){animation-name:px-lag}}
-  @media (min-width:1001px){.svc-grid>:nth-child(even){animation-name:none}.svc-grid>:nth-child(3n+2){animation-name:px-lag}}
+  @media (min-width:641px){.svc-grid>:nth-child(even){animation-name:px-lag;scroll-margin-top:170px}}
+  @media (min-width:1001px){.svc-grid>:nth-child(even){animation-name:none;scroll-margin-top:100px}.svc-grid>:nth-child(3n+2){animation-name:px-lag;scroll-margin-top:170px}}
 }}
+/* Accordion parallax: every accordion rises the same way, so higher ones lead and the stack fans out a little. Rise only, gaps only grow. Extra scroll margin keeps menu jumps clear of the sticky nav. */
+@media (prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){
+  .proc{animation:px-acc linear both;animation-timeline:view();scroll-margin-top:130px}
+}}
+@keyframes px-acc{from{translate:0 0}to{translate:0 -40px}}
+/* Service cards are menu jump targets: land below the sticky nav. */
+.svc{scroll-margin-top:100px}
+/* Section jump targets: keep the title below the sticky nav, even mid-rise. The first section already starts low behind the hero blend. */
+main section[id]:not(:first-child),main div[id]{scroll-margin-top:100px}
