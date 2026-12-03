@@ -580,7 +580,6 @@ body:has(.hero-shell) .wa:not(.on):not(.open){opacity:0;visibility:hidden;transf
 @supports (animation-timeline:scroll()){
   .hero-shell,.hero-copy,.hero-copy::before,.hero-visual .doc,.hero .f1,.hero .f2,.hero::before,.hero::after,.hero-grid::before{
     animation-timing-function:linear;animation-fill-mode:both;animation-timeline:scroll(root);animation-range:0 100svh}
-  .hero-shell{animation-name:px-shell}
   .hero-copy{animation-name:px-copy}
   .hero-copy::before{animation-name:px-plus}
   .hero-visual .doc{animation-name:px-doc}
@@ -589,19 +588,34 @@ body:has(.hero-shell) .wa:not(.on):not(.open){opacity:0;visibility:hidden;transf
   .hero::before{animation-name:px-blob}
   .hero::after{animation-name:px-dots}
   .hero-grid::before{animation-name:px-bigplus}
-  .topic img{scale:1.16;animation:px-img linear both;animation-timeline:view()}
+  .topic img{scale:1.32;animation:px-img linear both;animation-timeline:view()}
 }}
 @keyframes px-shell{to{background-color:var(--bg)}}
-@keyframes px-copy{to{translate:0 -60px;opacity:.25}}
-@keyframes px-plus{to{translate:0 -40px;rotate:180deg}}
-@keyframes px-doc{to{translate:0 50px}}
-@keyframes px-f1{to{translate:0 -80px}}
-@keyframes px-f2{to{translate:0 -40px}}
-@keyframes px-blob{to{translate:0 -90px}}
-@keyframes px-dots{to{translate:0 -100px}}
-@keyframes px-bigplus{to{translate:0 -150px}}
-@keyframes px-img{from{translate:0 -7%}to{translate:0 7%}}
+@keyframes px-copy{to{translate:0 -130px;opacity:.15}}
+@keyframes px-plus{to{translate:0 -90px;rotate:180deg}}
+@keyframes px-doc{to{translate:0 110px}}
+@keyframes px-f1{to{translate:0 -180px}}
+@keyframes px-f2{to{translate:0 -110px}}
+@keyframes px-blob{to{translate:0 -160px}}
+@keyframes px-dots{to{translate:0 -220px}}
+@keyframes px-bigplus{to{translate:0 -280px}}
+@keyframes px-img{from{translate:0 -13%}to{translate:0 13%}}
 /* Without scroll-driven animations: a short static fade at the shell's bottom edge instead. */
 @supports not (animation-timeline:scroll()){.hero-shell{background:linear-gradient(var(--navy) calc(100% - 20px),var(--bg))}}
 /* Desktop hero is overflow:visible (mega menus), so the blob must end at the hero's bottom edge. */
 @media (min-width:1001px){.hero::before{height:130%}}
+
+/* Hero-to-content blend: the first section starts in the hero's navy and fades to the page color, so there is no hard edge. */
+main>section.s:first-child{background:linear-gradient(#06294a 0%,#0b4470 22%,#3f86b3 48%,#a9cbe0 74%,var(--bg) 100%) top/100% 260px no-repeat;padding-top:250px}
+@media (max-width:1000px){main>section.s:first-child{background-size:100% 220px;padding-top:200px}}
+@media (max-width:640px){main>section.s:first-child{background-size:100% 190px;padding-top:170px}}
+/* Parallax below the hero: headings and every other card move at their own speed while they pass through the screen. */
+@media (prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){
+  .s .head,.topic,.quote{animation-timing-function:linear;animation-fill-mode:both;animation-timeline:view()}
+  .s .head{animation-name:px-head}
+  .topic:nth-child(even),.quote:nth-child(even){animation-name:px-lag}
+  @media (min-width:641px){.topic:nth-child(even){animation-name:none}.topic:nth-child(3n+2){animation-name:px-lag}}
+}}
+@keyframes px-head{from{translate:0 70px}to{translate:0 -70px}}
+@keyframes px-lag{from{translate:0 60px}to{translate:0 -60px}}
