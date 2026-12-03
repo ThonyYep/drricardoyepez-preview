@@ -652,3 +652,12 @@ main section[id]:not(:first-child),main div[id]{scroll-margin-top:100px}
 @keyframes px-ft2{from{translate:0 -26px}to{translate:0 0}}
 @keyframes px-ft3{from{translate:0 -14px}to{translate:0 0}}
 @keyframes px-ftc{from{translate:0 16px}to{translate:0 0}}
+/* Insurers strip parallax (home hero): the glass strip rises slower than the stat cards above it, the photo sinks behind it, and every second logo trails a little inside the card. */
+@media (prefers-reduced-motion:no-preference){
+@supports (animation-timeline:scroll()){
+  .insurers,.insurers li:nth-child(even){animation:linear both;animation-timeline:scroll(root);animation-range:0 100svh}
+  .insurers{animation-name:px-ins}
+  .insurers li:nth-child(even){animation-name:px-ins-logo}
+}}
+@keyframes px-ins{to{translate:0 -60px}}
+@keyframes px-ins-logo{to{translate:0 6px}}
