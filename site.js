@@ -5,7 +5,8 @@ document.querySelectorAll('.mega').forEach(m=>{
     a.onmouseenter=a.onfocus=()=>{m.querySelector('a.on')?.classList.remove('on');a.classList.add('on');img.src=a.dataset.img;b.textContent=a.textContent;s.textContent=a.dataset.d};
     a.addEventListener('click',()=>a.blur());
   });
-  [...m.querySelectorAll('ul a')].forEach(a=>{const i=new Image();i.src=a.dataset.img}); // warm the cache so swaps are instant
+  const warm=()=>m.querySelectorAll('ul a').forEach(a=>{new Image().src=a.dataset.img}); // ponytail: warm on first hover/focus, not on page load (saved ~1.3 MB)
+  m.parentNode.addEventListener('pointerenter',warm,{once:true});m.parentNode.addEventListener('focusin',warm,{once:true});
 });
 
 // Mobile menu: the button opens the nav links as a panel; a link click or Escape closes it.
@@ -28,7 +29,7 @@ document.querySelectorAll('nav.top').forEach(n=>{
     else ph.style.cssText='';
     n.classList.toggle('stuck',want);
   };
-  addEventListener('scroll',on,{passive:true});addEventListener('resize',on);on();
+  addEventListener('scroll',on,{passive:true});addEventListener('resize',on);requestAnimationFrame(on);
 });
 
 // WhatsApp widget (all pages)

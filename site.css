@@ -1,3 +1,9 @@
+@font-face{font-family:"Bebas Neue";src:url(fonts/bebas.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Figtree";src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Poppins";src:url(fonts/poppins-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Poppins";src:url(fonts/poppins-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Poppins";src:url(fonts/poppins-700.woff2) format("woff2");font-weight:700;font-display:swap}
+img{height:auto} /* ponytail: width/height attrs only reserve the aspect ratio; CSS sets the size */
 /* Layout: dark clinical-teal hero with glass cards (brand navy + mint), then calm light sections on a 1160px column. */
 :root{
   --navy:#06294a; --navy-2:#0a4a7a; --teal:#0a6fa3; --mint:#41c6ee; --mint-ink:#04263f; /* ponytail: "mint" now holds the Instagram cyan; name kept to avoid renaming 30 rules */
